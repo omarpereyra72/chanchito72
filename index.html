@@ -330,7 +330,7 @@ function apiPost(body){
   return fetch(PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json());
 }
 
-const CAT_FALLBACK=['Adicional Variable','Agua','Aguinaldo Sac1','Aguinaldo Sac2','Ahorros','Alimentación (Expendedora Matic)','Alimentación y Supermercado','Arrastre mes anterior','Artículos librería y mercería','Artículos de limpieza','Automovil-lavado','Automovil-mantenimiento','Automovil-Nafta','Consumo Personal','Consumo Tarjeta de Crédito','Costos financieros Tarjeta','Cuidado Personal Cofarsur','Educación','Entretenimiento y Ocio','Gym','Hogar - Limpieza','Iglesia','Impuesto','Indumentaria y Calzado','Ingreso Varios','Internet','Libros','Mascota','Mecánico','Medicamentos Cofarsur','Miscelaneas','Outlet Cofarsur','Peluquería','Psicólogo','Salidas','Salud','Seguros','SUBE (Tarjeta Colectivo)','Sueldo','Tarjeta de Crédito','Taxi-Uber-Remis','Tecnología y Comunicaciones','Trabajo (Gastos de Oficina)','Transporte y Vehículo','Vivienda (Mantenimiento y Reparaciones)','Vivienda y Servicios'];
+const CAT_FALLBACK=['Sueldo','Ingresos adicionales','Aguinaldo / SAC','Otros ingresos','Alimentos','Restaurantes y cafeterías','Hogar y limpieza','Vivienda y mantenimiento','Servicios y comunicaciones','Educación','Salud','Automóvil - combustible','Automóvil - mantenimiento','Automóvil - seguros e impuestos','Transporte','Ropa y calzado','Cuidado personal','Deportes y actividad física','Entretenimiento','Suscripciones digitales','Inteligencia Artificial','Iglesia y solidaridad','Mascota','Regalos','Impuestos y obligaciones','Otros gastos','Ahorro','Inversiones','Pago de tarjeta / transferencias'];
 
 async function loadCategorias(){
   let cats=CAT_FALLBACK;
