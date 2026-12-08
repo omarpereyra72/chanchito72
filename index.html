@@ -145,6 +145,37 @@ input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-ou
 .loading-ph{text-align:center;padding:30px;font-size:12px;color:var(--tmut);letter-spacing:2px;animation:blink 1s step-end infinite}
 .empty-st{text-align:center;padding:30px 20px;color:var(--tmut);font-size:12px;letter-spacing:1px;border:1px dashed var(--border);border-radius:8px;line-height:1.8}
 .footer{text-align:center;margin-top:32px;padding-top:20px;border-top:1px solid var(--border);font-size:10px;color:var(--tmut);letter-spacing:2px;line-height:1.8}
+/* resumen en inicio + saldos (todos los modos) */
+.home-stats{margin-top:18px;display:grid;gap:8px}
+.hs-card{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;cursor:pointer;text-decoration:none;color:inherit;width:100%;text-align:left;font-family:var(--fm)}
+.hs-card:active{transform:scale(.98)}
+.hs-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--tdim)}
+.hs-sub{font-size:9px;letter-spacing:1px;color:var(--tmut);margin-top:3px}
+.hs-value{font-family:var(--fd);font-size:28px;line-height:1;white-space:nowrap;color:var(--text)}
+.hs-value.pos{color:var(--green)}.hs-value.neg{color:var(--red)}.hs-value.dim{color:var(--tmut)}
+.saldo-total{text-align:center;margin-bottom:18px}
+.saldo-total .hs-value{font-size:44px;display:block;margin-top:4px;color:var(--blue)}
+.saldo-list{list-style:none;margin-bottom:20px}
+.saldo-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--border);border-radius:6px;background:var(--surface);margin-bottom:6px;cursor:pointer;width:100%;text-align:left;font-family:var(--fm);color:var(--text)}
+.saldo-item.sel{border-color:var(--bd);box-shadow:0 0 0 1px var(--bd)}
+.saldo-item .si-txt{flex:1;min-width:0}
+.saldo-item .si-ent{font-size:13px;letter-spacing:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.saldo-item .si-tipo{font-size:10px;color:var(--tmut);letter-spacing:1px}
+.saldo-item .si-amt{font-family:var(--fd);font-size:22px;white-space:nowrap}
+.saldo-item.fx .si-amt{color:var(--tmut)}
+.saldo-item .si-cur{font-size:10px;color:var(--tmut);margin-left:4px}
+.saldo-editor{display:none;border:1px solid var(--bdk);border-radius:8px;padding:14px;margin-bottom:20px;background:var(--surface)}
+.saldo-editor.open{display:block;animation:fadeIn .2s ease}
+.se-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:8px}
+.se-ent{font-family:var(--fd);font-size:24px;color:var(--blue);letter-spacing:1px}
+.se-cur{font-size:11px;color:var(--tdim)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.seg button{padding:10px 4px;border:1px solid var(--border2);border-radius:6px;background:transparent;color:var(--tdim);font-family:var(--fm);font-size:12px;letter-spacing:1px;cursor:pointer}
+.seg button.on{border-color:var(--bd);color:var(--blue);background:var(--bdk)}
+.se-preview{font-size:12px;color:var(--tdim);margin:4px 0 12px;text-align:center;min-height:16px}
+.se-preview b{font-family:var(--fd);font-size:22px;color:var(--text);font-weight:normal}
+.submit-btn.saldo{background:var(--bdk);color:var(--blue);border:1px solid var(--bd);box-shadow:0 0 20px rgba(0,170,255,.2)}
+.se-cancel{background:none;border:none;color:var(--tmut);font-family:var(--fm);font-size:11px;letter-spacing:2px;cursor:pointer;width:100%;padding:10px;text-transform:uppercase}
 /* selector de tema (todos los modos) */
 .theme-btn{background:none;border:1px solid var(--border2);border-radius:6px;padding:5px 8px;cursor:pointer;color:var(--tdim);font-size:15px;line-height:1}
 .theme-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 18px 12px}
@@ -285,6 +316,29 @@ html[data-theme^="ubuntu"] .toast.ok,html[data-theme^="ubuntu"] .toast.err,html[
 html[data-theme^="ubuntu"] .toast.ok{border-left:4px solid #6fd04a}
 html[data-theme^="ubuntu"] .toast.err{border-left:4px solid #e0604c}
 html[data-theme^="ubuntu"] .toast.warn{border-left:4px solid #f0a040}
+/* inicio + saldos */
+html[data-theme^="ubuntu"] .hs-card,html[data-theme^="ubuntu"] .saldo-item,html[data-theme^="ubuntu"] .saldo-editor{background:var(--zone);border:0;border-radius:0}
+html[data-theme^="ubuntu"] .hs-card{border-left:4px solid var(--border2);padding:12px 16px}
+html[data-theme^="ubuntu"] .hs-card.neto{border-left-color:var(--green)}
+html[data-theme^="ubuntu"] .hs-card.cuentas{border-left-color:var(--blue)}
+html[data-theme^="ubuntu"] .hs-card:active{transform:none;background:rgba(209,146,60,.22)}
+html[data-theme^="ubuntu"] .hs-label{font-size:11px;font-weight:bold;letter-spacing:0;text-transform:none;color:var(--text)}
+html[data-theme^="ubuntu"] .hs-label::after{content:":"}
+html[data-theme^="ubuntu"] .hs-sub{font-size:10px;letter-spacing:0;color:var(--tdim)}
+html[data-theme^="ubuntu"] .hs-value{font-family:var(--fd);font-weight:700;font-size:24px;letter-spacing:-.5px}
+html[data-theme^="ubuntu"] .saldo-total .hs-value{font-size:38px}
+html[data-theme^="ubuntu"] .saldo-item{border-left:4px solid transparent;margin-bottom:4px}
+html[data-theme^="ubuntu"] .saldo-item:hover{background:rgba(209,146,60,.16)}
+html[data-theme^="ubuntu"] .saldo-item.sel{border-left-color:var(--orange);box-shadow:none;background:rgba(209,146,60,.22)}
+html[data-theme^="ubuntu"] .saldo-item .si-ent{font-weight:bold;letter-spacing:0}
+html[data-theme^="ubuntu"] .saldo-item .si-tipo{letter-spacing:0;color:var(--tdim)}
+html[data-theme^="ubuntu"] .saldo-item .si-amt{font-family:var(--fd);font-weight:700;font-size:18px}
+html[data-theme^="ubuntu"] .se-ent{font-family:var(--fd);font-weight:700;font-size:22px;letter-spacing:-.5px;color:var(--text)}
+html[data-theme^="ubuntu"] .seg button{border:1px solid var(--btn-line);border-radius:3px;background:linear-gradient(var(--btn-a),var(--btn-b));color:var(--text);letter-spacing:0;box-shadow:inset 0 1px 0 var(--btn-hi)}
+html[data-theme^="ubuntu"] .seg button.on{background:linear-gradient(#e2752e,#c4561a);color:#fff;border-color:#9d4212}
+html[data-theme^="ubuntu"] .se-preview b{font-family:var(--fd);font-weight:700;font-size:20px}
+html[data-theme^="ubuntu"] .submit-btn.saldo{background:linear-gradient(#4f82c4,#2a5d9f);border:1px solid #1d4478;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+html[data-theme^="ubuntu"] .se-cancel{letter-spacing:0;text-transform:none;text-decoration:underline;color:var(--tdim)}
 html[data-theme^="ubuntu"] .footer{border-top:1px solid var(--zone-line);font-size:10px;letter-spacing:0;color:var(--tdim)}
 </style>
 </head>
@@ -313,6 +367,9 @@ html[data-theme^="ubuntu"] .footer{border-top:1px solid var(--zone-line);font-si
     <div class="drawer-section-label">consultar</div>
     <button class="drawer-item" onclick="goScreen('resumen');closeDrawer()">
       <span class="icon">📊</span><span class="label">Resumen del mes</span><span class="arrow">›</span>
+    </button>
+    <button class="drawer-item" onclick="goScreen('saldos');closeDrawer()">
+      <span class="icon">🏦</span><span class="label">Saldos de cuentas</span><span class="arrow">›</span>
     </button>
   </div>
   <div class="drawer-section">
@@ -432,6 +489,40 @@ html[data-theme^="ubuntu"] .footer{border-top:1px solid var(--zone-line);font-si
     </div>
     <button class="submit-btn ingreso" id="btn-ingreso" onclick="enviar('ingreso')">▲ REGISTRAR INGRESO</button>
   </div>
+  <!-- RESUMEN RÁPIDO (debajo del botón de registrar) -->
+  <div class="home-stats">
+    <button class="hs-card neto" onclick="goScreen('resumen')">
+      <span><div class="hs-label">Saldo neto</div><div class="hs-sub" id="hs-neto-mes">mes en curso</div></span>
+      <span class="hs-value dim" id="hs-neto">···</span>
+    </button>
+    <button class="hs-card cuentas" onclick="goScreen('saldos')">
+      <span><div class="hs-label">Total en cuentas</div><div class="hs-sub">solo pesos · hoja saldos</div></span>
+      <span class="hs-value dim" id="hs-cuentas">···</span>
+    </button>
+  </div>
+</div>
+
+<!-- SCREEN: SALDOS -->
+<div class="screen" id="screen-saldos">
+  <div class="screen-title">🏦 SALDOS</div>
+  <div class="saldo-total">
+    <div class="hs-label">Total en pesos</div>
+    <span class="hs-value" id="saldos-total">···</span>
+  </div>
+  <div class="saldo-editor" id="saldo-editor">
+    <div class="se-head"><span class="se-ent" id="se-ent">—</span><span class="se-cur" id="se-cur">actual: —</span></div>
+    <div class="seg" id="se-seg">
+      <button data-m="fijar" class="on" onclick="setSaldoModo('fijar')">= FIJAR</button>
+      <button data-m="sumar" onclick="setSaldoModo('sumar')">+ SUMAR</button>
+      <button data-m="restar" onclick="setSaldoModo('restar')">− RESTAR</button>
+    </div>
+    <div class="field"><label id="se-lbl">Nuevo saldo</label><input type="number" id="se-monto" inputmode="decimal" step="0.01" placeholder="0" oninput="previewSaldo()"></div>
+    <div class="se-preview" id="se-preview"></div>
+    <button class="submit-btn saldo" id="btn-saldo" onclick="guardarSaldo()">ACTUALIZAR SALDO</button>
+    <button class="se-cancel" onclick="cerrarEditorSaldo()">cancelar</button>
+  </div>
+  <div class="section-label">cuentas · tocá una para actualizarla <button class="btn-refresh" style="padding:4px 10px;font-size:14px" onclick="cargarSaldos()">↻</button></div>
+  <div id="saldos-contenido"><div class="loading-ph">CARGANDO...</div></div>
 </div>
 
 <!-- SCREEN: RESUMEN -->
@@ -535,7 +626,7 @@ function cycleTheme(){setTheme(THEMES[(THEMES.indexOf(currentTheme())+1)%THEMES.
 
 document.addEventListener('DOMContentLoaded',()=>{
   applyThemeUI(currentTheme());
-  setTodayDates();loadCategorias();checkConnectivity();buildMesSelector();
+  setTodayDates();loadCategorias();checkConnectivity();buildMesSelector();cargarHomeStats();
 });
 
 function setTodayDates(){
@@ -557,6 +648,108 @@ function goScreen(name){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(`screen-${name}`).classList.add('active');
   if(name==='resumen') cargarResumen();
+  if(name==='saldos') cargarSaldos();
+  if(name==='registro') cargarHomeStats();
+}
+
+/* ── resumen rápido en inicio: saldo neto del mes + total en cuentas (ARS) ── */
+const fmtARS=n=>'$'+Math.round(n).toLocaleString('es-AR');
+function mesActual(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;}
+function setHs(id,txt,cls){const el=document.getElementById(id);el.textContent=txt;el.className='hs-value'+(cls?' '+cls:'');}
+async function cargarHomeStats(){
+  const d=new Date();
+  document.getElementById('hs-neto-mes').textContent=`${MESES_ES[d.getMonth()].toLowerCase()} ${d.getFullYear()} · ingresos − gastos`;
+  apiGet({action:'getDashboard',mes:mesActual()}).then(r=>{
+    if(!r||!r.ok||!r.data) throw 0;
+    const a=r.data.ahorro;
+    setHs('hs-neto',(a>=0?'+':'−')+fmtARS(Math.abs(a)),a>=0?'pos':'neg');
+  }).catch(()=>setHs('hs-neto','—','dim'));
+  apiGet({action:'getSaldos'}).then(r=>{
+    if(!r||!r.ok) throw 0;
+    saldosData=r.saldos||[];
+    setHs('hs-cuentas',fmtARS(r.totalARS),'');
+  }).catch(()=>setHs('hs-cuentas','—','dim'));
+}
+
+/* ── saldos de cuentas (hoja "Saldos") ── */
+let saldosData=[],saldoSel=null,saldoModo='fijar';
+const CUR_SIGN={ARS:'$',USD:'US$',EUR:'€'};
+const fmtCur=(n,m)=>(CUR_SIGN[m]||'')+' '+Number(n).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+async function cargarSaldos(){
+  const cont=document.getElementById('saldos-contenido');
+  cont.innerHTML='<div class="loading-ph">CARGANDO...</div>';
+  try{
+    const r=await apiGet({action:'getSaldos'});
+    if(!r||r._local){cont.innerHTML='<div class="empty-st">Solo disponible en producción (Vercel).</div>';return;}
+    if(!r.ok) throw new Error(r.error||'Error');
+    renderSaldos(r);
+  }catch(e){cont.innerHTML=`<div class="empty-st">Error al cargar saldos.<br>${e.message}</div>`;}
+}
+function renderSaldos(r){
+  saldosData=r.saldos||[];
+  document.getElementById('saldos-total').textContent=fmtARS(r.totalARS);
+  setHs('hs-cuentas',fmtARS(r.totalARS),'');
+  const cont=document.getElementById('saldos-contenido');
+  if(!saldosData.length){cont.innerHTML='<div class="empty-st">No hay cuentas en la hoja Saldos.</div>';return;}
+  const grupos={};
+  saldosData.forEach(s=>{(grupos[s.moneda]=grupos[s.moneda]||[]).push(s);});
+  const nombres={ARS:'pesos',USD:'dólares (no suman al total)',EUR:'euros (no suman al total)'};
+  cont.innerHTML=Object.keys(grupos).sort((a,b)=>{const o=['ARS','USD','EUR'];const ia=o.indexOf(a),ib=o.indexOf(b);return (ia<0?9:ia)-(ib<0?9:ib);}).map(m=>
+    `${m==='ARS'?'':`<div class="section-label">${nombres[m]||m+' (no suma al total)'}</div>`}<ul class="saldo-list">${grupos[m].map(s=>
+      `<li><button class="saldo-item ${m!=='ARS'?'fx':''} ${saldoSel&&saldoSel.fila===s.fila?'sel':''}" onclick="abrirEditorSaldo(${s.fila})">
+        <span class="si-txt"><div class="si-ent">${esc(s.entidad)}</div><div class="si-tipo">${esc(s.tipo)}</div></span>
+        <span class="si-amt">${fmtCur(s.saldo,m)}</span></button></li>`).join('')}</ul>`).join('');
+}
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function abrirEditorSaldo(fila){
+  saldoSel=saldosData.find(s=>s.fila===fila);if(!saldoSel) return;
+  document.getElementById('se-ent').textContent=saldoSel.entidad;
+  document.getElementById('se-cur').textContent='actual: '+fmtCur(saldoSel.saldo,saldoSel.moneda);
+  document.getElementById('saldo-editor').classList.add('open');
+  document.querySelectorAll('.saldo-item').forEach(b=>b.classList.toggle('sel',b.getAttribute('onclick')===`abrirEditorSaldo(${fila})`));
+  setSaldoModo('fijar');
+  const inp=document.getElementById('se-monto');inp.value=saldoSel.saldo;previewSaldo();
+  document.getElementById('saldo-editor').scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(()=>{inp.focus();inp.select();},250);
+}
+function cerrarEditorSaldo(){
+  saldoSel=null;document.getElementById('saldo-editor').classList.remove('open');
+  document.querySelectorAll('.saldo-item.sel').forEach(b=>b.classList.remove('sel'));
+}
+function setSaldoModo(m){
+  saldoModo=m;
+  document.querySelectorAll('#se-seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  document.getElementById('se-lbl').textContent=m==='fijar'?'Nuevo saldo':m==='sumar'?'Monto a sumar':'Monto a restar';
+  const inp=document.getElementById('se-monto');
+  if(saldoSel) inp.value=m==='fijar'?saldoSel.saldo:'';
+  previewSaldo();
+}
+function nuevoSaldo(){
+  const v=parseFloat(document.getElementById('se-monto').value);
+  if(!saldoSel||isNaN(v)) return null;
+  const n=saldoModo==='fijar'?v:saldoModo==='sumar'?saldoSel.saldo+v:saldoSel.saldo-v;
+  return Math.round(n*100)/100;
+}
+function previewSaldo(){
+  const n=nuevoSaldo(),el=document.getElementById('se-preview');
+  el.innerHTML=n===null?'':`quedará en <b>${fmtCur(n,saldoSel.moneda)}</b>`;
+}
+async function guardarSaldo(){
+  const n=nuevoSaldo();
+  if(!saldoSel){return;}
+  if(n===null){showToast('⚠ ingresá un monto','err');return;}
+  if(n===saldoSel.saldo){showToast('sin cambios','warn');return;}
+  const btn=document.getElementById('btn-saldo');btn.disabled=true;showLoading(true);
+  try{
+    const r=await apiGet({action:'updateSaldo',fila:saldoSel.fila,entidad:saldoSel.entidad,saldo:n});
+    showLoading(false);
+    if(r&&r.ok){
+      showToast(`✓ ${saldoSel.entidad}: ${fmtCur(n,saldoSel.moneda)}`,'ok');
+      if(navigator.vibrate) navigator.vibrate([50,30,80]);
+      cerrarEditorSaldo();renderSaldos(r);
+    }else showToast(`✗ ${(r&&r.error)||'reintentá'}`,'err');
+  }catch(e){showLoading(false);showToast('✗ sin conexión · reintentá','err');}
+  btn.disabled=false;
 }
 function toggleDrawer(){
   const d=document.getElementById('drawer');
@@ -686,7 +879,7 @@ async function enviar(tipo){
     showLoading(false);
     if(res.ok){
       showToast(`${tipo==='gasto'?'▼':'▲'} ${tipo.toUpperCase()} $${monto.toLocaleString('es-AR')} guardado`,'ok');
-      resetForm(tipo);if(navigator.vibrate) navigator.vibrate([50,30,80]);
+      resetForm(tipo);cargarHomeStats();if(navigator.vibrate) navigator.vibrate([50,30,80]);
     }else showToast(`✗ ${res.error||'reintentá'}`,'err');
   }catch(e){showLoading(false);showToast('✗ sin conexión · reintentá','err');}
   btn.disabled=false;
