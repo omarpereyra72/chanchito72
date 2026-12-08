@@ -1,12 +1,16 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="ubuntu-light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#181c1b" id="metaTheme">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Chanchito72</title>
-<link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+/* tema: ubuntu-light (por defecto) · ubuntu-dark · retro (diseño original) */
+(function(){try{var t=localStorage.getItem('c72_theme');if(t==='ubuntu-light'||t==='ubuntu-dark'||t==='retro')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 <style>
 :root{
   --bg:#0a0a0a;--surface:#111;--surface2:#161616;--border:#1e1e1e;--border2:#2a2a2a;
@@ -141,6 +145,147 @@ input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-ou
 .loading-ph{text-align:center;padding:30px;font-size:12px;color:var(--tmut);letter-spacing:2px;animation:blink 1s step-end infinite}
 .empty-st{text-align:center;padding:30px 20px;color:var(--tmut);font-size:12px;letter-spacing:1px;border:1px dashed var(--border);border-radius:8px;line-height:1.8}
 .footer{text-align:center;margin-top:32px;padding-top:20px;border-top:1px solid var(--border);font-size:10px;color:var(--tmut);letter-spacing:2px;line-height:1.8}
+/* selector de tema (todos los modos) */
+.theme-btn{background:none;border:1px solid var(--border2);border-radius:6px;padding:5px 8px;cursor:pointer;color:var(--tdim);font-size:15px;line-height:1}
+.theme-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 18px 12px}
+.theme-opt{border:1px solid var(--border2);border-radius:6px;background:var(--surface2);color:var(--tdim);font-family:var(--fm);font-size:11px;letter-spacing:1px;padding:9px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.theme-opt .sw{width:26px;height:14px;border-radius:2px;border:1px solid rgba(128,128,128,.5)}
+.theme-opt.on{border-color:var(--gd);color:var(--green)}
+.logo-ub{display:none}
+.brand-word{display:inline}
+
+/* ═══════════════════════════════════════════════
+   ESTÉTICA GDM · UBUNTU 2005 (claro / oscuro)
+═══════════════════════════════════════════════ */
+html[data-theme^="ubuntu"]{
+  --fm:"DejaVu Sans","Bitstream Vera Sans",Verdana,Geneva,Tahoma,sans-serif;
+  --fd:"Ubuntu","DejaVu Sans",Verdana,sans-serif;
+  --bg:#dcbb76;--surface:#ffffff;--surface2:#efebe7;--border:rgba(120,90,30,.22);--border2:#8a7a5e;
+  --green:#2f6a12;--gd:#3f7f1a;--gdk:#a9c48a;--gbtn:#e3eed3;
+  --red:#b3200f;--rd:#c4381f;--rdk:#e2aa9e;--rbtn:#f7ddd5;
+  --amber:#dd4814;--ad:#b8772a;--adk:#f0d6b4;
+  --blue:#2a5d9f;--bd:#3a6fb5;--bdk:#b7c9e2;
+  --text:#141414;--tdim:#5e4a26;--tmut:#7d6a45;
+  --bar:#181c1b;--bar-text:#ffffff;
+  --zone:rgba(255,252,238,.34);--zone-line:rgba(120,90,30,.18);
+  --input-bg:#ffffff;--input-line:#141414;
+  --win-bg:#efebe7;--win-line:#8c7b66;--sep:#d6cfc4;
+  --title-1:#c4a37a;--title-2:#9c7a52;--title-3:#86663f;
+  --btn-a:#fdfbf6;--btn-b:#e8e0d0;--btn-line:#8a7a5e;--btn-hi:#ffffff;
+  --orange:#dd4814;
+  --bg-grad:radial-gradient(ellipse 62% 68% at 50% 32%,#fef9e3 0%,#fcf6da 16%,#f1e0aa 46%,#e5cc8a 70%,#dcbb76 100%);
+}
+html[data-theme="ubuntu-dark"]{
+  --bg:#1e160b;--surface:#2a2012;--surface2:#3c352d;--border:rgba(229,204,138,.22);--border2:#a88a52;
+  --green:#9be37a;--gd:#7cc45a;--gdk:#4a6a30;--gbtn:#2c3a1c;
+  --red:#ff8a7a;--rd:#e0604c;--rdk:#6a3024;--rbtn:#3a1d16;
+  --amber:#ffb25e;--ad:#e0a050;--adk:#4a3418;
+  --blue:#8ab4ff;--bd:#6a96e0;--bdk:#25324a;
+  --text:#fef9e3;--tdim:#e5cc8a;--tmut:#b89c64;
+  --bar:#f1e0aa;--bar-text:#181c1b;
+  --zone:rgba(254,249,227,.06);--zone-line:rgba(229,204,138,.22);
+  --input-bg:#2a2012;--input-line:#e5cc8a;
+  --win-bg:#3c352d;--win-line:#1f1a14;--sep:#4d443a;
+  --btn-a:#4a3a22;--btn-b:#33271a;--btn-line:#a88a52;--btn-hi:rgba(255,240,200,.12);
+  --bg-grad:radial-gradient(ellipse 62% 68% at 50% 32%,#4e3c20 0%,#45351c 16%,#352815 46%,#271d0f 70%,#1e160b 100%);
+}
+html[data-theme^="ubuntu"],html[data-theme^="ubuntu"] body{background:var(--bg);background-image:var(--bg-grad);background-attachment:fixed;font-size:13px}
+html[data-theme^="ubuntu"] body::before{display:none}
+html[data-theme^="ubuntu"] .blink{display:none}
+/* barra negra GDM */
+html[data-theme^="ubuntu"] .topbar{background:var(--bar);backdrop-filter:none;border-bottom:0;padding:0 14px;height:46px}
+html[data-theme^="ubuntu"] .topbar-logo{font-family:var(--fd);font-weight:700;font-size:22px;letter-spacing:-.5px;color:var(--bar-text);text-shadow:none;gap:9px}
+html[data-theme^="ubuntu"] .brand-word{text-transform:lowercase}
+html[data-theme^="ubuntu"] .logo-retro{display:none}
+html[data-theme^="ubuntu"] .logo-ub{display:block;width:30px;height:30px}
+html[data-theme^="ubuntu"] .hamburger-btn,html[data-theme^="ubuntu"] .theme-btn{border-color:transparent;color:var(--bar-text);border-radius:3px}
+html[data-theme^="ubuntu"] .hamburger-btn:hover,html[data-theme^="ubuntu"] .theme-btn:hover{border-color:var(--bar-text)}
+html[data-theme^="ubuntu"] .hamburger-btn.open{border-color:var(--orange);color:var(--bar-text)}
+html[data-theme^="ubuntu"] .status-dot.online{background:#6fd04a;box-shadow:none}
+html[data-theme^="ubuntu"] .status-dot.offline{background:#e0604c}
+/* menú = ventana GTK Human */
+html[data-theme^="ubuntu"] .drawer-overlay{background:rgba(40,28,8,.3)}
+html[data-theme^="ubuntu"] .drawer{background:var(--win-bg);border-left:1px solid var(--win-line);box-shadow:-4px 0 14px rgba(0,0,0,.35)}
+html[data-theme^="ubuntu"] .drawer-header{background:linear-gradient(var(--title-1),var(--title-2) 55%,var(--title-3));border-bottom:1px solid #5d4527;color:#fff;font-family:var(--fm);font-weight:bold;font-size:13px;letter-spacing:0;padding:8px 10px 8px 14px;text-shadow:0 1px 1px rgba(0,0,0,.45)}
+html[data-theme^="ubuntu"] .drawer-close{width:20px;height:18px;padding:0;border:1px solid rgba(50,32,14,.7);border-radius:2px;background:linear-gradient(#f4ede2,#cbb89c);color:#2a1d0e;font-size:10px;text-shadow:none}
+html[data-theme^="ubuntu"] .drawer-section{border-bottom:1px solid var(--sep)}
+html[data-theme^="ubuntu"] .drawer-section-label{font-size:10px;font-weight:bold;letter-spacing:.06em;color:var(--tdim)}
+html[data-theme^="ubuntu"] .drawer-item{color:var(--text);font-size:13px;letter-spacing:0;padding:10px 18px}
+html[data-theme^="ubuntu"] .drawer-item:hover,html[data-theme^="ubuntu"] .drawer-item:active{background:rgba(209,146,60,.22)}
+html[data-theme^="ubuntu"] .drawer-item .icon{filter:saturate(.6)}
+html[data-theme^="ubuntu"] .theme-opt{border-radius:3px;border-color:var(--btn-line);background:linear-gradient(var(--btn-a),var(--btn-b));color:var(--text);letter-spacing:0;box-shadow:inset 0 1px 0 var(--btn-hi)}
+html[data-theme^="ubuntu"] .theme-opt.on{background:linear-gradient(#e2752e,#c4561a);color:#fff;border-color:#9d4212}
+/* encabezado de marca */
+html[data-theme^="ubuntu"] .container{padding-top:26px}
+html[data-theme^="ubuntu"] .screen-title{font-family:var(--fd);font-weight:700;font-size:28px;letter-spacing:-.5px;color:var(--text)}
+html[data-theme^="ubuntu"] .section-label{font-size:11px;font-weight:bold;letter-spacing:.06em;color:var(--tdim)}
+html[data-theme^="ubuntu"] .section-label::after,html[data-theme^="ubuntu"] .divider{background:var(--zone-line);border-color:var(--zone-line)}
+/* pestañas y botones GTK */
+html[data-theme^="ubuntu"] .tab-btn,
+html[data-theme^="ubuntu"] .numpad-btn,
+html[data-theme^="ubuntu"] .btn-refresh{border:1px solid var(--btn-line);border-radius:3px;background:linear-gradient(var(--btn-a),var(--btn-b));color:var(--text);box-shadow:inset 0 1px 0 var(--btn-hi)}
+html[data-theme^="ubuntu"] .tab-btn{font-family:var(--fd);font-weight:700;font-size:18px;letter-spacing:.5px;padding:11px 8px}
+html[data-theme^="ubuntu"] .tab-btn:hover,html[data-theme^="ubuntu"] .numpad-btn:hover,html[data-theme^="ubuntu"] .btn-refresh:hover{border-color:var(--orange)}
+html[data-theme^="ubuntu"] .tab-gasto.active{background:linear-gradient(#d2502f,#a8240f);border-color:#7d1a0a;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+html[data-theme^="ubuntu"] .tab-ingreso.active{background:linear-gradient(#5d9a30,#2f6a12);border-color:#22500c;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+html[data-theme^="ubuntu"] .tab-btn:not(.active){color:var(--tdim)}
+/* zona del panel (como la caja del login) */
+html[data-theme^="ubuntu"] .panel{background:var(--zone);padding:14px 16px 18px}
+html[data-theme^="ubuntu"] .amount-display{font-family:var(--fd);font-weight:700;font-size:46px;letter-spacing:-1px;padding:6px 0 6px}
+html[data-theme^="ubuntu"] .amount-display .prefix{font-size:26px}
+html[data-theme^="ubuntu"] .numpad-btn{font-family:var(--fd);font-weight:500;font-size:24px;padding:14px 8px}
+html[data-theme^="ubuntu"] .numpad-btn:active{transform:none;background:linear-gradient(var(--btn-b),var(--btn-a))}
+html[data-theme^="ubuntu"] .panel-gasto .numpad-btn:active,html[data-theme^="ubuntu"] .panel-ingreso .numpad-btn:active{background:linear-gradient(var(--btn-b),var(--btn-a));color:var(--text);border-color:var(--orange)}
+html[data-theme^="ubuntu"] .numpad-btn.del{color:var(--orange);font-size:20px}
+/* campos */
+html[data-theme^="ubuntu"] .field label{font-size:11px;font-weight:bold;letter-spacing:0;text-transform:none;color:var(--text)}
+html[data-theme^="ubuntu"] .field label::after{content:":"}
+html[data-theme^="ubuntu"] input[type="text"],html[data-theme^="ubuntu"] input[type="number"],html[data-theme^="ubuntu"] input[type="date"],html[data-theme^="ubuntu"] select,html[data-theme^="ubuntu"] textarea{background-color:var(--input-bg);border:1px solid var(--input-line);border-radius:0;color:var(--text);font-size:14px;padding:8px 10px}
+html[data-theme^="ubuntu"] select{padding-right:32px}
+html[data-theme^="ubuntu"] select option{background:var(--input-bg);color:var(--text)}
+html[data-theme^="ubuntu"] .panel-gasto input:focus,html[data-theme^="ubuntu"] .panel-gasto select:focus,html[data-theme^="ubuntu"] .panel-gasto textarea:focus,
+html[data-theme^="ubuntu"] .panel-ingreso input:focus,html[data-theme^="ubuntu"] .panel-ingreso select:focus,html[data-theme^="ubuntu"] .panel-ingreso textarea:focus,
+html[data-theme^="ubuntu"] select:focus{border-color:var(--input-line);box-shadow:none;outline:2px solid rgba(221,72,20,.45);outline-offset:0}
+html[data-theme="ubuntu-dark"] input[type="date"]{color-scheme:dark}
+html[data-theme^="ubuntu"] .extras-toggle{font-size:11px;letter-spacing:0;text-transform:none;color:var(--tdim);text-decoration:underline}
+html[data-theme^="ubuntu"] .extras-toggle:hover{color:var(--orange)}
+html[data-theme^="ubuntu"] .submit-btn{font-family:var(--fd);font-weight:700;font-size:20px;letter-spacing:.5px;border-radius:3px;padding:14px;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+html[data-theme^="ubuntu"] .submit-btn.gasto{background:linear-gradient(#d2502f,#a8240f);border:1px solid #7d1a0a;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+html[data-theme^="ubuntu"] .submit-btn.ingreso{background:linear-gradient(#5d9a30,#2f6a12);border:1px solid #22500c;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+/* resumen */
+html[data-theme^="ubuntu"] .kpi-card{background:var(--zone);border:0;border-radius:0;padding:14px 18px}
+html[data-theme^="ubuntu"] .kpi-card .kpi-label{font-size:11px;font-weight:bold;letter-spacing:0;text-transform:none;color:var(--text)}
+html[data-theme^="ubuntu"] .kpi-card .kpi-label::after{content:":"}
+html[data-theme^="ubuntu"] .kpi-card .kpi-value{font-family:var(--fd);font-weight:700;font-size:26px;letter-spacing:-.5px}
+html[data-theme^="ubuntu"] .balance-bar{background:var(--zone-line);border-radius:0;height:8px;border:1px solid var(--btn-line)}
+html[data-theme^="ubuntu"] .balance-bar-fill{border-radius:0}
+html[data-theme^="ubuntu"] .bfok{background:linear-gradient(#7cb342,#2f6a12)}
+html[data-theme^="ubuntu"] .bfwarn{background:linear-gradient(#f0a040,#dd4814)}
+html[data-theme^="ubuntu"] .bfdanger{background:linear-gradient(#d2502f,#a8240f)}
+html[data-theme^="ubuntu"] .top-list{background:var(--zone);padding:6px 16px}
+html[data-theme^="ubuntu"] .top-list li{border-bottom:1px solid var(--zone-line);font-size:13px}
+html[data-theme^="ubuntu"] .top-list .cat{color:var(--text)}
+html[data-theme^="ubuntu"] .top-list .amt{font-family:var(--fd);font-weight:700;font-size:16px}
+/* accesos */
+html[data-theme^="ubuntu"] .ext-link-btn{background:var(--zone);border:0;border-left:4px solid var(--border2);border-radius:0;padding:13px 16px}
+html[data-theme^="ubuntu"] .ext-link-btn:hover .el-title{text-decoration:underline}
+html[data-theme^="ubuntu"] .ext-link-btn:active{transform:none;background:rgba(209,146,60,.22)}
+html[data-theme^="ubuntu"] .cl-green{border-left-color:var(--green)}html[data-theme^="ubuntu"] .cl-amber{border-left-color:var(--amber)}
+html[data-theme^="ubuntu"] .cl-blue{border-left-color:var(--blue)}html[data-theme^="ubuntu"] .cl-red{border-left-color:var(--red)}
+html[data-theme^="ubuntu"] .el-title{font-weight:bold;font-size:13px;letter-spacing:0}
+html[data-theme^="ubuntu"] .el-sub{font-size:11px;letter-spacing:0;color:var(--tdim)}
+/* estados, overlay, toast, pie */
+html[data-theme^="ubuntu"] .loading-ph,html[data-theme^="ubuntu"] .empty-st{letter-spacing:0;font-style:italic;color:var(--tdim)}
+html[data-theme^="ubuntu"] .empty-st{border:0;background:var(--zone);border-radius:0}
+html[data-theme^="ubuntu"] .loading-overlay{background:rgba(40,28,8,.35)}
+html[data-theme^="ubuntu"] .loading-text{font-family:var(--fm);font-weight:bold;font-size:13px;letter-spacing:0;color:#141414;animation:none;background:#efebe7;border:1px solid #8c7b66;padding:8px 16px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+html[data-theme^="ubuntu"] .spinner{border-color:rgba(255,255,255,.4);border-top-color:var(--orange)}
+html[data-theme^="ubuntu"] .toast{background:var(--bar);color:var(--bar-text);border:0;border-radius:0;font-size:12px;letter-spacing:0;padding:8px 16px}
+html[data-theme^="ubuntu"] .toast.ok,html[data-theme^="ubuntu"] .toast.err,html[data-theme^="ubuntu"] .toast.warn{color:var(--bar-text)}
+html[data-theme^="ubuntu"] .toast.ok{border-left:4px solid #6fd04a}
+html[data-theme^="ubuntu"] .toast.err{border-left:4px solid #e0604c}
+html[data-theme^="ubuntu"] .toast.warn{border-left:4px solid #f0a040}
+html[data-theme^="ubuntu"] .footer{border-top:1px solid var(--zone-line);font-size:10px;letter-spacing:0;color:var(--tdim)}
 </style>
 </head>
 <body>
@@ -176,12 +321,26 @@ input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-ou
       <span class="icon">🔗</span><span class="label">Links y recursos</span><span class="arrow">›</span>
     </button>
   </div>
+  <div class="drawer-section">
+    <div class="drawer-section-label">apariencia</div>
+    <div class="theme-opts">
+      <button class="theme-opt" data-t="ubuntu-light" onclick="setTheme('ubuntu-light')"><span class="sw" style="background:radial-gradient(#fef9e3,#dcbb76)"></span>Claro</button>
+      <button class="theme-opt" data-t="ubuntu-dark" onclick="setTheme('ubuntu-dark')"><span class="sw" style="background:radial-gradient(#4e3c20,#1e160b)"></span>Oscuro</button>
+      <button class="theme-opt" data-t="retro" onclick="setTheme('retro')"><span class="sw" style="background:#0a0a0a;border-color:#00ff88"></span>Retro</button>
+    </div>
+  </div>
 </div>
 
 <!-- TOPBAR -->
 <div class="topbar">
   <div class="topbar-logo">
-    <svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+    <svg class="logo-ub" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="50" cy="31" r="22" fill="#f7a21b" opacity=".92"/>
+      <circle cx="31" cy="64" r="22" fill="#dd4814" opacity=".88"/>
+      <circle cx="69" cy="64" r="22" fill="#b5121b" opacity=".85"/>
+      <circle cx="50" cy="53" r="9" fill="#fff6e0"/>
+    </svg>
+    <svg class="logo-retro" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
       <ellipse cx="12" cy="16" rx="9" ry="8" fill="#1a0a1a" stroke="#00ff88" stroke-width="1.2"/>
       <circle cx="20" cy="11" r="5" fill="#1a0a1a" stroke="#00ff88" stroke-width="1.2"/>
       <ellipse cx="23" cy="13" rx="3" ry="2" fill="#001a0d" stroke="#00cc6a" stroke-width=".8"/>
@@ -194,10 +353,11 @@ input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-ou
       <rect x="17" y="22" width="3" height="4" rx="1.5" fill="#001a0d" stroke="#00cc6a" stroke-width=".8"/>
       <text x="11" y="18" font-family="monospace" font-size="7" font-weight="bold" fill="#00ff88" text-anchor="middle">$</text>
     </svg>
-    CHANCHITO<span class="blink" style="font-size:20px">_</span>
+    <span class="brand-word">CHANCHITO</span><span class="blink" style="font-size:20px">_</span>
   </div>
   <div class="topbar-right">
     <div class="status-dot" id="statusDot"></div>
+    <button class="theme-btn" id="themeBtn" onclick="cycleTheme()" title="Cambiar tema">🌓</button>
     <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleDrawer()">
       <span></span><span></span><span></span>
     </button>
@@ -351,7 +511,30 @@ function poblarSelects(cats){
   });
 }
 
+/* ── temas: ubuntu-light (defecto) · ubuntu-dark · retro ── */
+const THEMES=['ubuntu-light','ubuntu-dark','retro'];
+const THEME_NAMES={'ubuntu-light':'Ubuntu claro','ubuntu-dark':'Ubuntu oscuro','retro':'Retro'};
+const THEME_COLORS={'ubuntu-light':'#181c1b','ubuntu-dark':'#f1e0aa','retro':'#0a0a0a'};
+const THEME_ICONS={'ubuntu-light':'🌙','ubuntu-dark':'👾','retro':'☀️'};
+function currentTheme(){return document.documentElement.getAttribute('data-theme')||'ubuntu-light';}
+function applyThemeUI(t){
+  document.getElementById('metaTheme').setAttribute('content',THEME_COLORS[t]);
+  document.querySelectorAll('.theme-opt').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  const nxt=THEMES[(THEMES.indexOf(t)+1)%THEMES.length];
+  const tb=document.getElementById('themeBtn');
+  tb.textContent=THEME_ICONS[t];tb.title=`Cambiar a ${THEME_NAMES[nxt]}`;
+}
+function setTheme(t,silent){
+  if(!THEMES.includes(t)) t='ubuntu-light';
+  document.documentElement.setAttribute('data-theme',t);
+  try{localStorage.setItem('c72_theme',t);}catch(e){}
+  applyThemeUI(t);
+  if(!silent) showToast(`tema: ${THEME_NAMES[t]}`,'ok');
+}
+function cycleTheme(){setTheme(THEMES[(THEMES.indexOf(currentTheme())+1)%THEMES.length]);}
+
 document.addEventListener('DOMContentLoaded',()=>{
+  applyThemeUI(currentTheme());
   setTodayDates();loadCategorias();checkConnectivity();buildMesSelector();
 });
 
