@@ -25,34 +25,11 @@ async function fetchWithRedirect(url, options = {}, maxRedirects = 5) {
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-
-  if (req.method === 'OPTIONS') return res.status(200).end();
+  res.setHeader('Cache-Control', 'no-store');
 
   try {
-    if (req.method === 'GET') {
-      const qs = new URLSearchParams(req.query).toString();
-      const url = qs ? `${APPS_SCRIPT_URL}?${qs}` : APPS_SCRIPT_URL;
-
-      const response = await fetchWithRedirect(url, {
-        method: 'GET',
-        headers: { 'Content-Type': 'application/json' },
-      });
-
-      const text = await response.text();
-      try {
-        return res.status(200).json(JSON.parse(text));
-      } catch {
-        // Si no es JSON, loguear los primeros chars para debug
-        return res.status(200).json({
-          ok: false,
-          error: 'Respuesta no JSON del Apps Script',
-          preview: text.slice(0, 300),
-        });
-      }
-    }
+    // Solo para saber si hay conexión: los datos se piden por POST con la sesión.
+    if (req.method === 'GET') return res.status(200).json({ ok: true });
 
     if (req.method === 'POST') {
       const body = JSON.stringify(req.body);
@@ -66,7 +43,7 @@ export default async function handler(req, res) {
       try {
         return res.status(200).json(JSON.parse(text));
       } catch {
-        return res.status(200).json({ ok: true, raw: text.slice(0, 200) });
+        return res.status(200).json({ ok: false, error: 'El Apps Script no respondió bien. Reintentá.' });
       }
     }
 
