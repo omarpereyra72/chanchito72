@@ -340,6 +340,13 @@ html[data-theme^="ubuntu"] .se-preview b{font-family:var(--fd);font-weight:700;f
 html[data-theme^="ubuntu"] .submit-btn.saldo{background:linear-gradient(#4f82c4,#2a5d9f);border:1px solid #1d4478;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 html[data-theme^="ubuntu"] .se-cancel{letter-spacing:0;text-transform:none;text-decoration:underline;color:var(--tdim)}
 html[data-theme^="ubuntu"] .footer{border-top:1px solid var(--zone-line);font-size:10px;letter-spacing:0;color:var(--tdim)}
+/* PIN */
+.pin-gate{display:none}
+body.con-pin .container,body.con-pin .drawer,body.con-pin .drawer-overlay,body.con-pin .hamburger-btn{display:none}
+body.con-pin .pin-gate{display:block;max-width:320px;margin:12vh auto 0;padding:0 16px;text-align:center}
+.pin-gate input{height:48px;text-align:center;letter-spacing:8px;font-size:22px}
+.pin-gate p{margin:0 0 14px;color:var(--tdim);font-size:14px}
+.pin-gate .pin-err{color:var(--red);font-weight:bold;min-height:22px;margin-top:14px}
 </style>
 </head>
 <body>
@@ -376,6 +383,9 @@ html[data-theme^="ubuntu"] .footer{border-top:1px solid var(--zone-line);font-si
     <div class="drawer-section-label">accesos</div>
     <button class="drawer-item" onclick="goScreen('links');closeDrawer()">
       <span class="icon">🔗</span><span class="label">Links y recursos</span><span class="arrow">›</span>
+    </button>
+    <button class="drawer-item" onclick="salirPin()">
+      <span class="icon">🔒</span><span class="label">Cerrar sesión</span><span class="arrow">›</span>
     </button>
   </div>
   <div class="drawer-section">
@@ -420,6 +430,14 @@ html[data-theme^="ubuntu"] .footer{border-top:1px solid var(--zone-line);font-si
     </button>
   </div>
 </div>
+
+<!-- PIN -->
+<form class="pin-gate" onsubmit="entrarPin(event)">
+  <p>Ingresá tu PIN para ver y cargar tus datos.</p>
+  <div class="field"><label for="pin">PIN</label><input type="password" id="pin" inputmode="numeric" maxlength="8" autocomplete="current-password"></div>
+  <button class="submit-btn gasto" id="pin-btn">ENTRAR</button>
+  <p class="pin-err" id="pin-err" role="alert"></p>
+</form>
 
 <div class="container">
 
@@ -567,19 +585,44 @@ html[data-theme^="ubuntu"] .footer{border-top:1px solid var(--zone-line);font-si
 </div>
 
 <script>
-const IS_LOCAL=location.hostname==='localhost'||location.hostname==='127.0.0.1';
 const PROXY_URL='/api/proxy';
-const DIRECT_URL='https://script.google.com/macros/s/AKfycbwOpkPmZ9WM6hIRoBl5ZHRya3_Wlth_fMwN5K0sBc6b7z-SnLx7G_I9DBFj1NtfOUrH/exec';
 
-function apiGet(params){
-  const qs=new URLSearchParams(params).toString();
-  if(IS_LOCAL) return fetch(`${DIRECT_URL}?${qs}`,{mode:'no-cors'}).then(()=>({ok:false,_local:true}));
-  return fetch(`${PROXY_URL}?${qs}`).then(r=>r.json());
-}
-function apiPost(body){
-  if(IS_LOCAL) return fetch(DIRECT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(()=>({ok:true}));
+/* ── sesión: el PIN se controla en el Apps Script, acá solo se guarda el token ── */
+let TOKEN='';try{TOKEN=localStorage.getItem('c72_ses')||'';}catch(e){}
+function setToken(t){TOKEN=t;try{t?localStorage.setItem('c72_ses',t):localStorage.removeItem('c72_ses');}catch(e){}}
+function llamar(body){
   return fetch(PROXY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json());
 }
+async function conSesion(body){
+  const r=await llamar({...body,token:TOKEN});
+  if(r&&!r.ok&&r.error==='SESION'){pedirPin();throw new Error('Ingresá tu PIN');}
+  return r;
+}
+const apiGet=params=>conSesion(params);
+const apiPost=body=>conSesion({action:'addMovimiento',...body});
+function pedirPin(){
+  setToken('');
+  ['hs-neto','hs-cuentas'].forEach(id=>setHs(id,'···','dim'));
+  ['saldos-contenido','resumen-contenido'].forEach(id=>{document.getElementById(id).innerHTML='';});
+  document.getElementById('saldos-total').textContent='···';
+  saldosData=[];cerrarEditorSaldo();
+  document.body.classList.add('con-pin');
+  document.getElementById('pin').focus();
+}
+async function entrarPin(ev){
+  ev.preventDefault();
+  const inp=document.getElementById('pin'),err=document.getElementById('pin-err'),btn=document.getElementById('pin-btn');
+  if(!/^\d{6,8}$/.test(inp.value)){err.textContent='El PIN tiene de 6 a 8 números.';return;}
+  btn.disabled=true;err.textContent='';
+  try{
+    const r=await llamar({action:'entrar',pin:inp.value});
+    if(r&&r.ok&&r.token){setToken(r.token);document.body.classList.remove('con-pin');iniciar();}
+    else err.textContent=(r&&r.error)||'No se pudo entrar.';
+  }catch(e){err.textContent='Sin conexión. Reintentá.';}
+  inp.value='';btn.disabled=false;
+}
+function salirPin(){llamar({action:'salir',token:TOKEN}).catch(()=>{});closeDrawer();goSolo('registro');pedirPin();}
+function iniciar(){loadCategorias();cargarHomeStats();}
 
 const CAT_FALLBACK=['Sueldo','Ingresos adicionales','Aguinaldo / SAC','Otros ingresos','Alimentos','Restaurantes y cafeterías','Hogar y limpieza','Vivienda y mantenimiento','Servicios y comunicaciones','Educación','Salud','Automóvil - combustible','Automóvil - mantenimiento','Automóvil - seguros e impuestos','Transporte','Ropa y calzado','Cuidado personal','Deportes y actividad física','Entretenimiento','Suscripciones digitales','Inteligencia Artificial','Iglesia y solidaridad','Mascota','Regalos','Impuestos y obligaciones','Otros gastos','Ahorro','Inversiones','Pago de tarjeta / transferencias'];
 
@@ -626,7 +669,8 @@ function cycleTheme(){setTheme(THEMES[(THEMES.indexOf(currentTheme())+1)%THEMES.
 
 document.addEventListener('DOMContentLoaded',()=>{
   applyThemeUI(currentTheme());
-  setTodayDates();loadCategorias();checkConnectivity();buildMesSelector();cargarHomeStats();
+  setTodayDates();checkConnectivity();buildMesSelector();
+  if(TOKEN) iniciar(); else pedirPin();
 });
 
 function setTodayDates(){
@@ -639,14 +683,17 @@ function setTodayDates(){
 async function checkConnectivity(){
   const dot=document.getElementById('statusDot');
   try{
-    await fetch(IS_LOCAL?DIRECT_URL:PROXY_URL,{method:'GET',mode:IS_LOCAL?'no-cors':'cors',signal:AbortSignal.timeout(5000)});
+    await fetch(PROXY_URL,{method:'GET',signal:AbortSignal.timeout(5000)});
     dot.classList.add('online');
   }catch(e){dot.classList.add('offline');}
 }
 
-function goScreen(name){
+function goSolo(name){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(`screen-${name}`).classList.add('active');
+}
+function goScreen(name){
+  goSolo(name);
   if(name==='resumen') cargarResumen();
   if(name==='saldos') cargarSaldos();
   if(name==='registro') cargarHomeStats();
@@ -680,7 +727,6 @@ async function cargarSaldos(){
   cont.innerHTML='<div class="loading-ph">CARGANDO...</div>';
   try{
     const r=await apiGet({action:'getSaldos'});
-    if(!r||r._local){cont.innerHTML='<div class="empty-st">Solo disponible en producción (Vercel).</div>';return;}
     if(!r.ok) throw new Error(r.error||'Error');
     renderSaldos(r);
   }catch(e){cont.innerHTML=`<div class="empty-st">Error al cargar saldos.<br>${e.message}</div>`;}
@@ -785,7 +831,6 @@ async function cargarResumen(){
   cont.innerHTML='<div class="loading-ph">CARGANDO...</div>';
   try{
     const data=await apiGet({action:'getDashboard',mes});
-    if(!data||data._local){cont.innerHTML='<div class="empty-st">Solo disponible en producción (Vercel).</div>';return;}
     if(!data.ok) throw new Error(data.error||'Error');
     renderResumen(data.data);
   }catch(e){cont.innerHTML=`<div class="empty-st">Error al cargar datos.<br>${e.message}</div>`;}
@@ -817,6 +862,7 @@ function switchTab(tipo){
 }
 
 document.addEventListener('keydown',function(e){
+  if(document.body.classList.contains('con-pin')) return;
   const tag=document.activeElement.tagName;
   if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA') return;
   if(!document.getElementById('screen-registro').classList.contains('active')) return;
